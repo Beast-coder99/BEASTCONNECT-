@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#040507">
+<title>BEAST CONNECT | Global Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#040507;
+  --gold:#d9b25f;
+  --gold-bright:#f9e09b;
+  --white:#ffffff;
+  --silver:#e2e6ee;
+  --border:rgba(249,224,155,.32);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--white);
+  background:var(--black);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND YA CHINI: KUSHIKANA MKONO, FEDHA & MIFUKO YA UNUNUZI (ZARA / NIKE STYLE) */
+.bg-stage{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  pointer-events:none;
+}
+.bg-photos{
+  width:100%;
+  height:56vh;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:2px;
+  opacity:.42;
+  filter:contrast(1.08) saturate(1.05);
+}
+.bg-photos img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+/* GIZA LA KIFAHARI JUU YA PICHA ILI MAANDISHI YASOMEKE 100% */
+.bg-overlay{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(217,178,95,.16), transparent 46%),
+    linear-gradient(180deg, #040507 0%, rgba(4,5,7,.92) 44%, rgba(4,5,7,.68) 76%, rgba(4,5,7,.88) 100%);
+}
+
+/* MAUDHUI YA UKURASA MMOJA */
+.page{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:760px;
+  min-height:100vh;
+  margin:0 auto;
+  padding:28px 20px 36px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  text-align:center;
+}
+
+.top-tag{
+  display:inline-block;
+  margin:0 auto 14px;
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold-bright);
+  background:rgba(4,5,7,.78);
+  border:1px solid var(--border);
+  padding:6px 14px;
+  border-radius:999px;
+}
+
+.brand-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(32px, 7.5vw, 56px);
+  font-weight:900;
+  letter-spacing:3px;
+  line-height:1.1;
+  background:linear-gradient(135deg, #ffffff 10%, var(--gold-bright) 52%, var(--gold) 95%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 10px 34px rgba(0,0,0,.95);
+  user-select:none;
+}
+
+.motto-card{
+  margin:22px auto 0;
+  background:rgba(7,9,13,.76);
+  backdrop-filter:blur(10px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px 18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.78);
+}
+
+.motto-main{
+  font-size:clamp(16px, 3.8vw, 21px);
+  font-weight:800;
+  line-height:1.55;
+  letter-spacing:.4px;
+  color:var(--gold-bright);
+  text-transform:uppercase;
+}
+
+.divider{
+  width:72px;
+  height:2px;
+  margin:16px auto;
+  background:linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+.motto-sub{
+  font-size:clamp(14px, 3.3vw, 17px);
+  font-weight:600;
+  line-height:1.65;
+  color:var(--white);
+}
+
+.motto-sub span{
+  color:var(--gold-bright);
+  font-weight:800;
+}
+
+.bottom-cta{
+  margin-top:28px;
+}
+
+.btn-start{
+  display:block;
+  width:100%;
+  max-width:380px;
+  margin:0 auto;
+  padding:16px 24px;
+  border-radius:14px;
+  text-decoration:none;
+  font-family:'Cinzel',serif;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--black);
+  background:linear-gradient(135deg, #fff5d6 0%, var(--gold-bright) 50%, var(--gold) 100%);
+  box-shadow:0 14px 36px rgba(217,178,95,.36), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .18s ease;
+}
+.btn-start:active{transform:scale(.98)}
+
+.foot-note{
+  margin-top:12px;
+  font-size:11px;
+  letter-spacing:1px;
+  color:var(--silver);
+  opacity:.85;
+}
+</style>
+</head>
+<body>
+
+  <!-- BACKGROUND YA PICHA ZA CHINI (KUSHIKANA MKONO, FEDHA & SHOPPING BAGS) -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-photos">
+      <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="">
+    </div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- UKURASA MMOJA WA KWANZA -->
+  <main class="page">
+    <header>
+      <div class="top-tag">International Digital Marketplace</div>
+      <h1 class="brand-title" id="ceoTap" onclick="ceoAccess()">BEAST CONNECT</h1>
+    </header>
+
+    <section class="motto-card">
+      <p class="motto-main">
+        “SISI BEAST CONNECT TUNASEMA, NI HELA YAKO TU VITU NI VINGI PIA NI BIDHAA ZAKO TU WATEJA NI WENGI”
+      </p>
+      <div class="divider"></div>
+      <p class="motto-sub">
+        <span>BEAST CONNECT</span> tunawakutanisha muuzaji na mnunuzi wafanye yao sisi ni ku-<span>CONNECT TUU</span>.
+      </p>
+    </section>
+
+    <footer class="bottom-cta">
+      <a class="btn-start" href="auth.html">Get Started</a>
+      <p class="foot-note">GLOBAL COMMERCE &bull; BUYERS &amp; SELLERS CONNECTED</p>
+    </footer>
+  </main>
+
+<script>
+let taps = 0;
+function ceoAccess(){
+  taps++;
+  clearTimeout(window._t);
+  window._t = setTimeout(()=>{ taps = 0; }, 1800);
+  if(taps >= 5){
+    taps = 0;
+    location.href = "admin.html";
+  }
+}
+</script>
+</body>
+</html>

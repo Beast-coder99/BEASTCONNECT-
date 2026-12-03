@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#040507">
+<title>BEAST CONNECT | Jisajili au Ingia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<style>
+:root{
+  --black:#040507;
+  --card:#0d1017;
+  --input:#06080c;
+  --border:rgba(249,224,155,.32);
+  --gold:#d9b25f;
+  --gold-bright:#f9e09b;
+  --white:#ffffff;
+  --muted:#b8c0ce;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--white);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:
+    radial-gradient(circle at 50% 10%, rgba(217,178,95,.18), transparent 44%),
+    linear-gradient(180deg, #0b0d14 0%, var(--black) 100%);
+}
+.box{
+  width:100%;
+  max-width:440px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:24px 20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.9);
+}
+.brand{
+  font-family:'Cinzel',serif;
+  text-align:center;
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--gold-bright);
+}
+.sub{
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+  margin:6px 0 18px;
+}
+
+.btn-google{
+  width:100%;
+  height:48px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.28);
+  background:linear-gradient(180deg, #1b202c, #0c0f15);
+  color:var(--white);
+  font-family:inherit;
+  font-size:14px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  cursor:pointer;
+}
+.g-svg{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+}
+
+.or-line{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:16px 0;
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.or-line::before,.or-line::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:rgba(255,255,255,.14);
+}
+
+.tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  background:var(--input);
+  padding:4px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  margin-bottom:12px;
+}
+.tab{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  padding:9px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.tab.active{
+  background:linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color:var(--black);
+}
+
+label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:var(--gold-bright);
+  margin:10px 0 5px;
+}
+input{
+  width:100%;
+  height:45px;
+  background:var(--input);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:11px;
+  padding:0 13px;
+  color:var(--white);
+  font-family:inherit;
+  font-size:14px;
+  outline:none;
+}
+input:focus{border-color:var(--gold-bright)}
+.pass-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.pass-wrap input{
+  padding-right:64px;
+}
+.toggle-pass{
+  position:absolute;
+  right:10px;
+  background:rgba(249,224,155,.14);
+  border:1px solid rgba(249,224,155,.35);
+  color:var(--gold-bright);
+  font-family:inherit;
+  font-size:11px;
+  font-weight:700;
+  padding:5px 9px;
+  border-radius:7px;
+  cursor:pointer;
+}
+
+.btn-main{
+  width:100%;
+  height:47px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg, #fff5d6, var(--gold-bright), var(--gold));
+  color:var(--black);
+  font-family:inherit;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+.role-title{
+  font-family:'Cinzel',serif;
+  text-align:center;
+  font-size:19px;
+  color:var(--gold-bright);
+  margin-bottom:6px;
+}
+.role-sub{
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:16px;
+  line-height:1.5;
+}
+.role-btn{
+  width:100%;
+  text-align:left;
+  background:var(--input);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:15px;
+  margin-bottom:12px;
+  color:var(--white);
+  cursor:pointer;
+}
+.role-btn:hover,.role-btn:active{
+  border-color:var(--gold-bright);
+  background:rgba(217,178,95,.15);
+}
+.role-btn strong{
+  display:block;
+  font-size:15px;
+  color:var(--gold-bright);
+  margin-bottom:4px;
+}
+.role-btn span{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.45;
+}
+
+.back-link{
+  display:block;
+  text-align:center;
+  margin-top:14px;
+  font-size:12px;
+  color:var(--gold);
+  text-decoration:none;
+}
+.msg{
+  margin-top:12px;
+  text-align:center;
+  font-size:12px;
+  color:var(--gold-bright);
+  min-height:18px;
+}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div id="stepAuth">
+    <div class="brand">BEAST CONNECT</div>
+    <p id="authSub" class="sub">Jisajili mara moja au ingia ili kuendelea sokoni</p>
+
+    <div class="tabs">
+      <button id="tabUp" class="tab" type="button" onclick="switchTab('up')">Jisajili</button>
+      <button id="tabIn" class="tab active" type="button" onclick="switchTab('in')">Ingia (Log In)</button>
+    </div>
+
+    <div id="nameWrap" class="hidden">
+      <label>Jina Lako Kamili</label>
+      <input id="fullName" type="text" placeholder="Mfano: Erick Samson">
+    </div>
+
+    <label>Barua Pepe (Email)</label>
+    <input id="email" type="email" placeholder="jina@mfano.com">
+
+    <label>Nywila (Password)</label>
+    <div class="pass-wrap">
+      <input id="password" type="password" placeholder="Angalau herufi 6">
+      <button id="togglePassBtn" class="toggle-pass" type="button" onclick="togglePassVisibility()">Show</button>
+    </div>
+
+    <button id="authSubmit" class="btn-main" type="button" onclick="handleEmailAuth()">INGIA SOKONI</button>
+
+    <div class="or-line">au</div>
+
+    <!-- KITUFE CHA CONTINUE WITH GOOGLE KIPO CHINI -->
+    <button class="btn-google" type="button" onclick="startGoogle()">
+      <svg class="g-svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-9.37z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.11C3.23 21.3 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.61H1.26A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.26 5.39l4.02-3.11z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.61l4.02 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/>
+      </svg>
+      <span>Continue with Google</span>
+    </button>
+
+    <a class="back-link" href="index.html">&larr; Rudi Mwanzo</a>
+  </div>
+
+  <div id="stepRole" class="hidden">
+    <div class="role-title">Chagua Aina ya Akaunti</div>
+    <p class="role-sub">Ungependa kutumia <strong>BEAST CONNECT</strong> kama nani?</p>
+
+    <button class="role-btn" type="button" onclick="finishRole('buyer')">
+      <strong>1. Akaunti ya Mnunuzi (Buyer)</strong>
+      <span>Nataka kutazama bidhaa mbalimbali na kuwasiliana na wauzaji moja kwa moja ndani ya app.</span>
+    </button>
+
+    <button class="role-btn" type="button" onclick="finishRole('seller')">
+      <strong>2. Akaunti ya Muuzaji (Seller)</strong>
+      <span>Nina bidhaa au huduma na nataka kutangaza biashara yangu na kupata wateja.</span>
+    </button>
+  </div>
+
+  <div id="msg" class="msg"></div>
+</div>
+
+<script>
+let authMode = "in";
+let pendingGoogle = false;
+
+const setMsg = t => document.getElementById("msg").textContent = t;
+
+function togglePassVisibility(){
+  const inp = document.getElementById("password");
+  const btn = document.getElementById("togglePassBtn");
+  const isHidden = inp.type === "password";
+  inp.type = isHidden ? "text" : "password";
+  btn.textContent = isHidden ? "Hide" : "Show";
+}
+
+function switchTab(m){
+  authMode = m;
+  document.getElementById("tabUp").classList.toggle("active", m === "up");
+  document.getElementById("tabIn").classList.toggle("active", m === "in");
+  document.getElementById("nameWrap").classList.toggle("hidden", m !== "up");
+  document.getElementById("authSubmit").textContent = m === "up" ? "KAMILISHA USAJILI" : "INGIA SOKONI";
+  setMsg("");
+}
+
+function showRoleSelector(viaGoogle){
+  pendingGoogle = viaGoogle;
+  document.getElementById("stepAuth").classList.add("hidden");
+  document.getElementById("stepRole").classList.remove("hidden");
+  setMsg("");
+}
+
+function startGoogle(){
+  showRoleSelector(true);
+}
+
+function handleEmailAuth(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const fullName = document.getElementById("fullName").value.trim();
+
+  if(!email || !password){
+    setMsg("Tafadhali jaza barua pepe na nywila yako.");
+    return;
+  }
+
+  localStorage.setItem("beast_temp_email", email);
+  localStorage.setItem("beast_temp_pass", password);
+  if(fullName) localStorage.setItem("beast_user_name", fullName);
+
+  if(authMode === "in" && localStorage.getItem("beast_registered") === "1"){
+    localStorage.removeItem("beast_logged_out");
+    location.href = "marketplace.html";
+    return;
+  }
+
+  showRoleSelector(false);
+}
+
+async function finishRole(role){
+  localStorage.setItem("beast_account_type", role);
+  localStorage.setItem("beast_registered", "1");
+  localStorage.removeItem("beast_logged_out");
+  setMsg("Inakuunganisha na soko...");
+
+  if(pendingGoogle){
+    if(!window.supabaseClient){
+      location.href = "marketplace.html";
+      return;
+    }
+    const { error } = await window.supabaseClient.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: location.origin + "/marketplace.html" }
+    });
+    if(error) setMsg(error.message);
+    return;
+  }
+
+  const email = localStorage.getItem("beast_temp_email") || "";
+  const password = localStorage.getItem("beast_temp_pass") || "";
+  const full_name = localStorage.getItem("beast_user_name") || email.split("@")[0];
+
+  if(!window.supabaseClient){
+    location.href = "marketplace.html";
+    return;
+  }
+
+  if(authMode === "up"){
+    const { data, error } = await window.supabaseClient.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name, account_type: role } }
+    });
+    if(error){ setMsg(error.message); return; }
+    if(data?.session){
+      location.href = "marketplace.html";
+    } else {
+      setMsg("Akaunti imetengenezwa! Kagua email yako kuthibitisha au ingia sasa.");
+    }
+  } else {
+    const { error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
+    if(error){ setMsg(error.message); return; }
+    location.href = "marketplace.html";
+  }
+}
+
+(async function initAuthState(){
+  const alreadyReg = localStorage.getItem("beast_registered") === "1";
+  const wasLoggedOut = localStorage.getItem("beast_logged_out") === "1";
+
+  if(!alreadyReg){
+    switchTab("up");
+    document.getElementById("authSub").textContent = "Jisajili mara moja ili kufungua akaunti yako";
+  } else {
+    switchTab("in");
+    document.getElementById("authSub").textContent = wasLoggedOut
+      ? "Umetoka kwenye akaunti. Ingia (Log In) kuendelea"
+      : "Tayari umesajiliwa. Ingia kuendelea sokoni";
+  }
+
+  if(!window.supabaseClient) return;
+  const { data } = await window.supabaseClient.auth.getSession();
+  if(data?.session && !wasLoggedOut){
+    localStorage.setItem("beast_registered", "1");
+    location.replace("marketplace.html");
+  }
+})();
+</script>
+</body>
+</html>

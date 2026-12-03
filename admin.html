@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#040812">
+<title>BEAST CONNECT | Admin &amp; Mawasiliano</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<style>
+:root{--bg:#030711;--card:rgba(12,25,51,.9);--in:#050c1a;--bd:#1f3b69;--gold:#d8b66e;--gold2:#f4d58d;--mut:#95a9c9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#fff;min-height:100vh;padding-bottom:60px;
+background:radial-gradient(circle at 80% 10%,rgba(216,182,110,.15),transparent 40%),linear-gradient(165deg,#061126 0%,var(--bg) 72%)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+.nav{background:rgba(4,9,20,.92);border-bottom:1px solid var(--bd);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.nav a{color:var(--gold2);text-decoration:none;font-size:12px;font-weight:700}
+.wrap{max-width:960px;margin:auto;padding:16px;display:grid;gap:16px}
+@media(min-width:780px){.wrap{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
+h2{font-size:16px;color:var(--gold2);margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--gold);margin:9px 0 4px}
+input,textarea{width:100%;background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;color:#fff;font-family:inherit;font-size:13px;outline:none}
+textarea{min-height:76px}
+.btn{width:100%;height:42px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--bg);font-weight:700;cursor:pointer;margin-top:12px}
+.msg-item{background:var(--in);border:1px solid var(--bd);border-radius:11px;padding:10px;margin-top:8px;font-size:12px}
+.msg-item strong{color:var(--gold2)}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--gold2)">BEAST ADMIN</span>
+  <a href="marketplace.html">Rudi Sokoni</a>
+</nav>
+
+<main class="wrap">
+  <!-- MTUMIAJI KUWASILIANA NA ADMIN -->
+  <section class="panel">
+    <h2>Wasiliana na Admin</h2>
+    <p style="font-size:12px;color:var(--mut)">Tuma ujumbe, swali, au ombi la tangazo moja kwa moja kwa msimamizi.</p>
+    <label>Jina Lako</label>
+    <input id="cName" type="text" placeholder="Jina kamili">
+    <label>Mawasiliano (Simu / Email)</label>
+    <input id="cContact" type="text" placeholder="07... au email">
+    <label>Ujumbe</label>
+    <textarea id="cText" placeholder="Andika ujumbe wako kwa admin..."></textarea>
+    <button class="btn" type="button" onclick="sendMsg()">TUMA UJUMBE</button>
+    <div id="cStatus" class="note"></div>
+  </section>
+
+  <!-- KUSIMAMIA TANGAZO LA SOKO -->
+  <section class="panel">
+    <h2>Hariri Bango la Matangazo</h2>
+    <p style="font-size:12px;color:var(--mut)">Badilisha tangazo linaloonekana juu ya ukurasa wa soko.</p>
+    <label>Kichwa cha Tangazo</label>
+    <input id="adT" type="text" placeholder="Mfano: Punguzo la 20% Viwanja Kigamboni">
+    <label>Maelezo Mafupi</label>
+    <textarea id="adS" placeholder="Mfano: Wasiliana nasi leo kupata ofa hii..."></textarea>
+    <button class="btn" type="button" onclick="saveAd()">HIFADHI TANGAZO</button>
+    <div id="adStatus" class="note"></div>
+  </section>
+
+  <!-- UJUMBE ULIOFIKA KWENYE ADMIN DASHBOARD -->
+  <section class="panel span2">
+    <h2>Sanduku la Ujumbe wa Admin</h2>
+    <div id="inbox"></div>
+  </section>
+</main>
+
+<script>
+const KEY = "beast_admin_messages";
+
+async function sendMsg(){
+  const name=document.getElementById("cName").value.trim(), contact=document.getElementById("cContact").value.trim(), text=document.getElementById("cText").value.trim();
+  if(!name||!contact||!text){ document.getElementById("cStatus").textContent="Jaza sehemu zote."; return; }
+  const entry = { name, contact, text, time: new Date().toLocaleString("sw-TZ") };
+  const list = JSON.parse(localStorage.getItem(KEY) || "[]");
+  list.unshift(entry);
+  localStorage.setItem(KEY, JSON.stringify(list));
+
+  if(window.supabaseClient){
+    await window.supabaseClient.from("admin_messages").insert([{ sender_name:name, contact, message:text }]);
+  }
+  ["cName","cContact","cText"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("cStatus").textContent="Ujumbe umetumwa kwa admin!";
+  renderInbox();
+}
+
+function saveAd(){
+  const title=document.getElementById("adT").value.trim(), sub=document.getElementById("adS").value.trim();
+  if(!title){ document.getElementById("adStatus").textContent="Weka kichwa cha tangazo."; return; }
+  localStorage.setItem("beast_ad", JSON.stringify({ title, sub }));
+  document.getElementById("adStatus").textContent="Tangazo limehifadhiwa na litaonekana sokoni!";
+}
+
+async function renderInbox(){
+  let list = JSON.parse(localStorage.getItem(KEY) || "[]");
+  if(window.supabaseClient){
+    try{
+      const r=await window.supabaseClient.from("admin_messages").select("*").order("created_at",{ascending:false});
+      if(!r.error && r.data?.length){
+        list = r.data.map(x=>({ name:x.sender_name, contact:x.contact, text:x.message, time:new Date(x.created_at).toLocaleString("sw-TZ") }));
+      }
+    }catch(_){}
+  }
+  document.getElementById("inbox").innerHTML = list.map(m=>
+    `<div class="msg-item"><strong>${m.name}</strong> (${m.contact}) &bull; <span style="color:var(--mut)">${m.time}</span><p style="margin-top:5px">${m.text}</p></div>`
+  ).join("") || `<p class="note">Hakuna ujumbe bado.</p>`;
+}
+
+renderInbox();
+</script>
+</body>
+</html>

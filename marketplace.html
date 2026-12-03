@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>BEAST CONNECT | Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<style>
+:root{
+  --bg:#050b18;--card:#0c172e;--accent:#f5c85c;--accent2:#ffe396;--txt:#ffffff;--mut:#9fb0cc;--bd:rgba(245,200,92,.25);
+}
+body.seller-theme{
+  --bg:#060608;--card:#111218;--accent:#ff5e3a;--accent2:#ff9478;--txt:#ffffff;--mut:#b5bac6;--bd:rgba(255,94,58,.3);
+}
+body.ceo-active{
+  --bg:#050505;--card:#120b05;--accent:#ff6a00;--accent2:#ff9d42;--txt:#ffffff;--mut:#d4b8a3;--bd:rgba(255,106,0,.45);
+}
+body.full-dark-theme{
+  --bg:#000000;--card:#090909;--accent:#ffffff;--accent2:#ffffff;--txt:#ffffff;--mut:#d1d5db;--bd:rgba(255,255,255,.32);
+}
+body.full-white-theme{
+  --bg:#ffffff;--card:#f4f6f9;--accent:#0a0d14;--accent2:#000000;--txt:#000000;--mut:#334155;--bd:rgba(0,0,0,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background-color:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:84px;
+  background-size:cover;background-position:center;background-attachment:fixed;
+  transition:background-color .25s ease,color .25s ease;
+}
+.brand{
+  font-family:'Cinzel Decorative',serif;font-weight:900;font-size:18px;letter-spacing:1.5px;
+  color:var(--accent2);cursor:pointer;user-select:none;
+}
+.net-wall{
+  position:fixed;inset:0;z-index:999;background:#040507;
+  display:flex;align-items:center;justify-content:center;padding:22px;text-align:center;color:#fff;
+}
+.net-box{max-width:360px;background:#10131c;border:1px solid var(--accent);border-radius:18px;padding:22px}
+
+.top{
+  position:sticky;top:0;z-index:25;background:var(--card);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--bd);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;
+}
+.role-tag{font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent2)}
+.out-btn{background:rgba(255,60,60,.16);border:1px solid rgba(255,60,60,.45);color:#ef4444;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+
+.full-view{width:100%;min-height:calc(100vh - 122px);padding:14px 16px 24px}
+.search{width:100%;height:44px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:0 14px;color:var(--txt);font-size:13px;margin-bottom:12px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+.pcard{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pcard img,.pcard video{width:100%;height:135px;object-fit:cover;background:#000}
+.pbody{padding:10px;display:flex;flex-direction:column;flex:1}
+.price{color:var(--accent2);font-weight:800;font-size:13px}
+.pname{font-weight:700;font-size:13px;margin-top:2px;color:var(--txt)}
+.pmeta{font-size:11px;color:var(--mut);margin-top:2px}
+.pacts{margin-top:auto;padding-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.btn-a{flex:1;background:var(--accent);color:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:7px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+.btn-b{background:rgba(128,128,128,.14);border:1px solid var(--bd);color:var(--txt);border-radius:8px;padding:7px 9px;font-size:11px;font-weight:700;cursor:pointer}
+
+.f-box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
+label{display:block;font-size:12px;font-weight:700;color:var(--accent2);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;color:var(--txt);font-family:inherit;font-size:13px;outline:none}
+textarea{min-height:80px}
+.main-btn{width:100%;height:46px;border:1px solid var(--bd);border-radius:12px;background:var(--accent);color:var(--bg);font-weight:800;font-size:13px;cursor:pointer;margin-top:14px}
+
+.chat-top{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);padding:10px 12px;border-radius:12px;margin-bottom:10px}
+.call-btns{display:flex;gap:6px}
+.call-btn{background:rgba(128,128,128,.12);border:1px solid var(--accent);color:var(--accent2);padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+.msgs{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:80%;padding:9px 12px;border-radius:12px;font-size:12px;line-height:1.45}
+.bub.me{align-self:flex-end;background:var(--accent);color:var(--bg);font-weight:700}
+.bub.them{align-self:flex-start;background:rgba(128,128,128,.18);color:var(--txt);border:1px solid var(--bd)}
+.send-row{display:flex;gap:8px;margin-top:10px}
+.send-row input{flex:1;height:44px}
+.send-row button{padding:0 16px;border-radius:10px;border:1px solid var(--bd);background:var(--accent);color:var(--bg);font-weight:800;cursor:pointer}
+
+.prof-head{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;display:flex;gap:14px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);background:#000}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.stat strong{display:block;font-size:15px;color:var(--accent2)}
+.stat span{font-size:11px;color:var(--mut)}
+
+.fab-chat{
+  position:fixed;right:16px;bottom:76px;z-index:35;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:var(--accent);color:var(--bg);border:1px solid var(--bd);border-radius:16px;
+  padding:9px 13px;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.45);cursor:pointer;
+}
+.fab-chat span{font-size:18px;line-height:1}
+.fab-chat small{font-size:10px;font-weight:800}
+
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:var(--card);border-top:1px solid var(--bd);
+  display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px;
+}
+body.ceo-active .bottom-nav{grid-template-columns:repeat(5,1fr)}
+.bnav-btn{
+  background:transparent;border:0;color:var(--mut);padding:6px 2px;border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;cursor:pointer;
+}
+.bnav-btn.active{color:var(--accent2);background:rgba(128,128,128,.12)}
+
+/* FULL-SCREEN CALL & SWAPABLE VIDEO STAGE */
+.call-overlay{position:fixed;inset:0;z-index:85;background:#030406;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.call-video-full{position:relative;flex:1;width:100%;border-radius:16px;overflow:hidden;background:#0a0d14;border:1px solid rgba(255,255,255,.16);margin:12px 0}
+.stream-big{width:100%;height:100%;object-fit:cover;display:block}
+.stream-small{position:absolute;right:12px;bottom:12px;width:108px;height:142px;border-radius:12px;object-fit:cover;border:2px solid #fff;background:#111;box-shadow:0 8px 24px rgba(0,0,0,.7)}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:16px;z-index:70}
+.mbox{background:var(--card);color:var(--txt);border:1px solid var(--accent);border-radius:16px;max-width:440px;width:100%;padding:16px}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--accent);color:var(--txt);padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;z-index:95}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="netWall" class="net-wall hidden">
+  <div class="net-box">
+    <h2 style="color:#ffe396;margin-bottom:8px">Bando / Intaneti Inahitajika</h2>
+    <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px">BEAST CONNECT inafanya kazi online pekee. Washa data/bando ili kuendelea.</p>
+    <button class="main-btn" style="background:#f5c85c;color:#050505" type="button" onclick="checkNet()">Jaribu Tena</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="brand" onclick="ceoTap()">BEAST CONNECT</div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span id="roleBadge" class="role-tag">BUYER</span>
+    <button class="out-btn" type="button" onclick="exitApp()">Toka</button>
+  </div>
+</header>
+
+<section id="viewBuyerMarket" class="full-view">
+  <input id="q" class="search" type="search" placeholder="Tafuta gari, nyumba, kiwanja, nguo, viatu...">
+  <div id="buyerGrid" class="grid"></div>
+</section>
+
+<section id="viewSellerUpload" class="full-view hidden">
+  <div class="f-box">
+    <h2 style="color:var(--accent2);font-size:17px">Seller Upload Studio</h2>
+    <label>Jina la Bidhaa</label><input id="sTitle" type="text" placeholder="Mfano: Toyota Crown / Kiwanja / Nike">
+    <label>Bei (TZS)</label><input id="sPrice" type="number" placeholder="500000">
+    <label>Eneo</label><input id="sLoc" type="text" placeholder="Dar es Salaam">
+    <label>Maelezo (Description)</label><textarea id="sDesc" placeholder="Elezea bidhaa yako..."></textarea>
+    <label>Picha au Video</label><input id="sFile" type="file" accept="image/*,video/*" onchange="pickUpload(event)">
+    <button class="main-btn" type="button" onclick="publishSellerItem()">POST BIDHAA</button>
+  </div>
+</section>
+
+<section id="viewMessage" class="full-view hidden">
+  <div class="chat-top">
+    <div>
+      <strong id="chatPeerName" style="color:var(--accent2);font-size:14px">Chagua Mtu</strong>
+      <div id="chatCallStatus" style="font-size:11px;color:var(--mut)">Private Chat</div>
+    </div>
+    <div class="call-btns">
+      <button class="call-btn" type="button" onclick="startCall('Audio Call')">Voice</button>
+      <button class="call-btn" type="button" onclick="startCall('Video Call')">Video</button>
+    </div>
+  </div>
+  <div id="chatMsgs" class="msgs"></div>
+  <div class="send-row">
+    <input id="chatText" type="text" placeholder="Andika ujumbe au panga delivery...">
+    <button type="button" onclick="sendPrivateMsg()">Tuma</button>
+  </div>
+</section>
+
+<section id="viewProfile" class="full-view hidden">
+  <div class="prof-head">
+    <img id="profAvatar" class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Avatar">
+    <div style="flex:1">
+      <div id="profName" style="font-weight:800;font-size:16px;color:var(--accent2)">Mwanachama</div>
+      <div id="profBioTxt" style="font-size:12px;color:var(--mut);margin-top:3px">Bio ya akaunti yako...</div>
+      <label style="margin-top:8px;font-size:11px">Badili Sura (Avatar)</label>
+      <input type="file" accept="image/*" onchange="changeAvatar(event)" style="padding:5px;font-size:11px">
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><strong id="statPosts">0</strong><span>Posts</span></div>
+    <div class="stat"><strong id="statViews">0</strong><span>Views</span></div>
+    <div class="stat"><strong id="statLikes">0</strong><span>Likes</span></div>
+  </div>
+
+  <div class="f-box" style="margin-bottom:14px">
+    <label>Hariri Bio</label>
+    <input id="bioInput" type="text" placeholder="Andika bio yako fupi...">
+    <button class="main-btn" style="height:38px;margin-top:8px" type="button" onclick="saveBio()">Hifadhi Bio</button>
+  </div>
+
+  <h3 style="color:var(--accent2);font-size:14px;margin-bottom:8px">History &amp; Posts Zangu</h3>
+  <div id="myPostsBox" class="grid"></div>
+</section>
+
+<section id="viewCeo" class="full-view hidden">
+  <div id="ceoTabAds">
+    <div class="f-box">
+      <h2 style="color:var(--accent2)">CEO SITE — BC.ads Manager</h2>
+      <label>Tangazo la BC.ads (Litaonekana kwa Wote)</label>
+      <input id="ceoAdTitle" type="text" placeholder="Kichwa cha tangazo">
+      <textarea id="ceoAdDesc" placeholder="Maelezo ya tangazo lililolipiwa..." style="margin-top:8px"></textarea>
+      <button class="main-btn" type="button" onclick="postCeoAd()">CHAPISHA BC.ads</button>
+    </div>
+  </div>
+
+  <div id="ceoTabMembers" class="f-box hidden">
+    <h2 style="color:var(--accent2);margin-bottom:8px">Waliojisajili (<span id="memCount">0</span>)</h2>
+    <div id="memList" style="font-size:13px"></div>
+  </div>
+
+  <div id="ceoTabChats" class="f-box hidden">
+    <h2 style="color:var(--accent2);margin-bottom:8px">Mazungumzo &amp; Maombi</h2>
+    <div id="ceoChatAudit" style="font-size:12px"></div>
+  </div>
+
+  <div id="ceoTabPosts" class="f-box hidden">
+    <h2 style="color:var(--accent2);margin-bottom:8px">Posts Zote Sokoni</h2>
+    <div id="ceoPostsList" style="font-size:12px"></div>
+  </div>
+</section>
+
+<button id="fabChat" class="fab-chat" type="button" onclick="openSearchChat()">
+  <span>+</span>
+  <small>chat</small>
+</button>
+
+<nav id="navBuyer" class="bottom-nav">
+  <button id="bnMarket" class="bnav-btn active" type="button" onclick="goNav('market')"><span>&#128717;</span><span>Soko</span></button>
+  <button id="bnMsg" class="bnav-btn" type="button" onclick="goNav('msg')"><span>&#9993;</span><span>Message</span></button>
+  <button id="bnProf" class="bnav-btn" type="button" onclick="goNav('prof')"><span>&#128100;</span><span>Profile</span></button>
+  <button class="bnav-btn" type="button" onclick="openSettings()"><span>&#9881;</span><span>Setting</span></button>
+</nav>
+
+<nav id="navSeller" class="bottom-nav hidden">
+  <button id="snUp" class="bnav-btn active" type="button" onclick="goNav('upload')"><span>+</span><span>Upload</span></button>
+  <button id="snMsg" class="bnav-btn" type="button" onclick="goNav('msg')"><span>&#9993;</span><span>Message</span></button>
+  <button id="snProf" class="bnav-btn" type="button" onclick="goNav('prof')"><span>&#128100;</span><span>Profile</span></button>
+  <button class="bnav-btn" type="button" onclick="openSettings()"><span>&#9881;</span><span>Setting</span></button>
+</nav>
+
+<nav id="navCeo" class="bottom-nav hidden">
+  <button class="bnav-btn active" type="button" onclick="switchCeoSub('ads')"><span>&#128226;</span><span>BC.ads</span></button>
+  <button class="bnav-btn" type="button" onclick="switchCeoSub('members')"><span>&#128101;</span><span>Members</span></button>
+  <button class="bnav-btn" type="button" onclick="switchCeoSub('chats')"><span>&#128172;</span><span>Chats</span></button>
+  <button class="bnav-btn" type="button" onclick="switchCeoSub('posts')"><span>&#128230;</span><span>Posts</span></button>
+  <button class="bnav-btn" type="button" onclick="openSettings()"><span>&#9881;</span><span>Setting</span></button>
+</nav>
+
+<!-- FULL-SCREEN CALL OVERLAY -->
+<div id="callOverlay" class="call-overlay hidden">
+  <div style="text-align:center">
+    <div id="callKindTitle" style="font-size:11px;letter-spacing:1.5px;color:#f5c85c;font-weight:800;text-transform:uppercase">VIDEO CALL</div>
+    <h3 id="callTargetName" style="font-size:20px;margin-top:4px">User</h3>
+    <p id="callClockText" style="font-size:13px;color:#e2e8f0;margin-top:3px">Simu inaita...</p>
+  </div>
+
+  <div id="videoArea" class="call-video-full hidden">
+    <video id="mainVid" class="stream-big" autoplay muted playsinline></video>
+    <img id="remoteFakeVid" class="stream-big hidden" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Peer">
+    <video id="pipVid" class="stream-small hidden" autoplay muted playsinline></video>
+    <img id="pipRemoteImg" class="stream-small" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Peer Small">
+  </div>
+
+  <div id="audioRingArt" style="text-align:center;margin:auto 0">
+    <div style="width:96px;height:96px;border-radius:50%;margin:0 auto 12px;border:2px solid #f5c85c;display:flex;align-items:center;justify-content:center;font-size:32px;background:#111622">&#128222;</div>
+    <p style="font-size:12px;color:#94a3b8">BEAST CONNECT Voice Line</p>
+  </div>
+
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button id="swapCamBtn" class="btn-b hidden" style="padding:11px 14px" type="button" onclick="swapVideoSizes()">Badili Size</button>
+    <button id="acceptCallBtn" class="btn-a" style="max-width:120px;padding:11px 16px" type="button" onclick="answerActiveCall()">Pokea</button>
+    <button class="out-btn" style="padding:11px 18px;font-size:12px" type="button" onclick="hangupCall()">Kata Simu</button>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this) closeModalBox()">
+  <div id="modBox" class="mbox"></div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>const CEO_CODE = "2026";
+let mode = localStorage.getItem("beast_account_type") || "buyer";
+let isCeoView = false;
+let peer = "Erick Seller";
+let upFile = null, upKind = "image", upUrl = "";
+let ringTimeout = null, talkInterval = null, ringToneCtx = null, ringToneTimer = null;
+let camStream = null, activeCallType = "Audio Call", callAccepted = false, selfIsBig = true;
+
+let items = [
+  {id:1,title:"Toyota Crown 2018",price:28500000,loc:"Masaki, DSM",seller:"Erick Seller",desc:"Gari safi, full AC.",media:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80",kind:"image",views:142,likes:28},
+  {id:2,title:"Jumba la Kisasa 4BR",price:185000000,loc:"Mbezi Beach, DSM",seller:"Beast Estates",desc:"Master 2, hati miliki ipo.",media:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80",kind:"image",views:215,likes:44},
+  {id:3,title:"Kiwanja Kigamboni 800sqm",price:12500000,loc:"Kigamboni, DSM",seller:"Ardhi Salama",desc:"Kimepimwa, maji na umeme vipo.",media:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80",kind:"image",views:98,likes:19},
+  {id:4,title:"Nike Air Jordan 1",price:145000,loc:"Sinza, DSM",seller:"Sneaker Vault",desc:"Original, size 40-45.",media:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",kind:"image",views:310,likes:67},
+  {id:5,title:"Suti ya Kiume Black & Gold",price:240000,loc:"Kinondoni, DSM",seller:"Royal Tailors",desc:"Kitambaa kizito cha kisasa.",media:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=80",kind:"image",views:176,likes:39},
+  {id:6,title:"Boxer BM 150 Mpya",price:2650000,loc:"Arusha",seller:"City Bikes",desc:"Nyaraka kamili, tayari kwa kazi.",media:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=700&q=80",kind:"image",views:124,likes:22}
+];
+
+const toast = m => { const el=document.getElementById("toast"); el.textContent=m; el.classList.remove("hidden"); setTimeout(()=>el.classList.add("hidden"),2500); };
+const fmt = n => "TZS " + Number(n||0).toLocaleString("en-US");
+
+function checkNet(){
+  const ok = navigator.onLine;
+  document.getElementById("netWall").classList.toggle("hidden", ok);
+  return ok;
+}
+window.addEventListener("online", checkNet);
+window.addEventListener("offline", checkNet);
+
+function applyCustomBg(){
+  const bg = localStorage.getItem("beast_custom_bg") || "";
+  document.body.style.backgroundImage = bg ? `url('${bg}')` : "";
+}
+
+function applyTheme(){
+  const th = localStorage.getItem("beast_theme_mode") || "default";
+  document.body.classList.remove("seller-theme","ceo-active","full-dark-theme","full-white-theme");
+
+  if(th === "full_dark") document.body.classList.add("full-dark-theme");
+  else if(th === "full_white") document.body.classList.add("full-white-theme");
+  else if(isCeoView) document.body.classList.add("ceo-active");
+  else if(mode === "seller") document.body.classList.add("seller-theme");
+
+  applyCustomBg();
+
+  document.getElementById("roleBadge").textContent = isCeoView ? "CEO SITE" : mode.toUpperCase();
+  document.getElementById("navBuyer").classList.toggle("hidden", isCeoView || mode !== "buyer");
+  document.getElementById("navSeller").classList.toggle("hidden", isCeoView || mode !== "seller");
+  document.getElementById("navCeo").classList.toggle("hidden", !isCeoView);
+  document.getElementById("fabChat").classList.toggle("hidden", isCeoView);
+
+  if(isCeoView){ showOnly("viewCeo"); switchCeoSub("ads"); }
+  else if(mode === "seller"){ goNav("upload"); }
+  else { goNav("market"); }
+}
+
+function showOnly(id){
+  ["viewBuyerMarket","viewSellerUpload","viewMessage","viewProfile","viewCeo"].forEach(v=>document.getElementById(v).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function goNav(tab){
+  if(!checkNet()) return;
+  document.querySelectorAll(".bnav-btn").forEach(b=>b.classList.remove("active"));
+  if(tab === "market"){ showOnly("viewBuyerMarket"); document.getElementById("bnMarket").classList.add("active"); renderBuyerMarket(); }
+  if(tab === "upload"){ showOnly("viewSellerUpload"); document.getElementById("snUp").classList.add("active"); }
+  if(tab === "msg"){ showOnly("viewMessage"); (mode==="seller"?document.getElementById("snMsg"):document.getElementById("bnMsg")).classList.add("active"); renderChat(); }
+  if(tab === "prof"){ showOnly("viewProfile"); (mode==="seller"?document.getElementById("snProf"):document.getElementById("bnProf")).classList.add("active"); renderProfile(); }
+}
+
+function renderBuyerMarket(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const list = items.filter(x => !q || (x.title+x.loc+x.desc).toLowerCase().includes(q));
+  document.getElementById("buyerGrid").innerHTML = list.map(x=>`
+    <article class="pcard">
+      ${x.kind==="video"?`<video src="${x.media}" controls playsinline></video>`:`<img src="${x.media}" alt="${x.title}" loading="lazy">`}
+      <div class="pbody">
+        <div class="price">${fmt(x.price)}</div>
+        <div class="pname">${x.title}</div>
+        <div class="pmeta">${x.loc} &bull; ${x.seller}</div>
+        <p style="font-size:11px;color:var(--mut);margin-top:4px">${x.desc}</p>
+        <div class="pacts">
+          <button class="btn-a" type="button" onclick="openChatWith('${x.seller}','${x.title}')">Tuma SMS</button>
+          <a class="btn-b" href="${x.media}" download="beast-connect-${x.id}">Save</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function pickUpload(e){
+  const f = e.target.files[0]; if(!f) return;
+  upFile = f; upKind = f.type.startsWith("video/") ? "video" : "image"; upUrl = URL.createObjectURL(f);
+}
+
+function publishSellerItem(){
+  if(!checkNet()) return;
+  const title=document.getElementById("sTitle").value.trim(), price=document.getElementById("sPrice").value.trim(),
+        loc=document.getElementById("sLoc").value.trim(), desc=document.getElementById("sDesc").value.trim();
+  if(!title||!price||!loc||!desc||!upFile){ toast("Jaza taarifa zote na uchague picha/video."); return; }
+  const me = localStorage.getItem("beast_user_name") || "Seller";
+  items.unshift({id:Date.now(),title,price:Number(price),loc,seller:me,desc,media:upUrl,kind:upKind,views:1,likes:0});
+  ["sTitle","sPrice","sLoc","sDesc","sFile"].forEach(id=>document.getElementById(id).value=""); upFile=null;
+  toast("Bidhaa imepakiwa!"); goNav("prof");
+}
+
+function openSearchChat(){
+  if(!checkNet()) return;
+  document.getElementById("modBox").innerHTML = `
+    <h3 style="color:var(--accent2);margin-bottom:8px">Tafuta Mtu wa Kuchati Naye</h3>
+    <input id="peerSearchInp" type="text" placeholder="Andika jina la mtu / muuzaji / mnunuzi...">
+    <button class="main-btn" type="button" onclick="goPrivatePeer()">Anza Private Chat</button>
+  `;
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+function goPrivatePeer(){
+  const name = document.getElementById("peerSearchInp").value.trim();
+  if(!name){ toast("Andika jina kwanza."); return; }
+  peer = name;
+  closeModalBox();
+  goNav("msg");
+}
+
+function openChatWith(targetName, itemTitle){
+  if(!checkNet()) return;
+  peer = targetName;
+  const chats = JSON.parse(localStorage.getItem("beast_pm")||"{}");
+  if(!chats[peer]) chats[peer] = [];
+  if(itemTitle) chats[peer].push({from:"me", text:"Kuhusu bidhaa: " + itemTitle});
+  localStorage.setItem("beast_pm", JSON.stringify(chats));
+  goNav("msg");
+}
+
+function renderChat(){
+  document.getElementById("chatPeerName").textContent = peer;
+  document.getElementById("chatCallStatus").textContent = "Private Chat & Delivery";
+  const chats = JSON.parse(localStorage.getItem("beast_pm")||"{}");
+  const list = chats[peer] || [];
+  document.getElementById("chatMsgs").innerHTML = list.map(m=>
+    `<div class="bub ${m.from==='me'?'me':'them'}">${m.text}</div>`
+  ).join("") || `<p style="font-size:12px;color:var(--mut)">Hakuna ujumbe bado. Andika hapa chini.</p>`;
+}
+
+/* CHAT BILA LIMIT YOYOTE */
+function sendPrivateMsg(){
+  if(!checkNet()) return;
+  const inp = document.getElementById("chatText");
+  const txt = inp.value.trim(); if(!txt) return;
+  const chats = JSON.parse(localStorage.getItem("beast_pm")||"{}");
+  if(!chats[peer]) chats[peer] = [];
+  chats[peer].push({from:"me", text:txt});
+  localStorage.setItem("beast_pm", JSON.stringify(chats));
+  inp.value = "";
+  renderChat();
+}
+
+/* MLIO WA KAWAIDA WA SIMU INAPOITA (RING-RING) */
+function startClassicRing(){
+  stopClassicRing();
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    ringToneCtx = new Ctx();
+    const ringBurst = ()=>{
+      if(!ringToneCtx) return;
+      [0, 0.25].forEach(offset=>{
+        const osc = ringToneCtx.createOscillator();
+        const gain = ringToneCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(440, ringToneCtx.currentTime + offset);
+        osc.frequency.setValueAtTime(480, ringToneCtx.currentTime + offset + 0.11);
+        gain.gain.setValueAtTime(0.16, ringToneCtx.currentTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, ringToneCtx.currentTime + offset + 0.22);
+        osc.connect(gain); gain.connect(ringToneCtx.destination);
+        osc.start(ringToneCtx.currentTime + offset);
+        osc.stop(ringToneCtx.currentTime + offset + 0.23);
+      });
+    };
+    ringBurst();
+    ringToneTimer = setInterval(ringBurst, 2000);
+  }catch(_){}
+}
+function stopClassicRing(){
+  clearInterval(ringToneTimer);
+  if(ringToneCtx){ ringToneCtx.close().catch(()=>{}); ringToneCtx = null; }
+}
+
+function syncVideoLayout(){
+  const mainVid = document.getElementById("mainVid");
+  const pipVid = document.getElementById("pipVid");
+  const remoteBig = document.getElementById("remoteFakeVid");
+  const pipRemote = document.getElementById("pipRemoteImg");
+
+  if(!callAccepted){
+    mainVid.classList.remove("hidden");
+    remoteBig.classList.add("hidden");
+    pipVid.classList.add("hidden");
+    pipRemote.classList.add("hidden");
+    return;
+  }
+
+  pipVid.classList.remove("hidden");
+  if(selfIsBig){
+    mainVid.classList.remove("hidden");
+    remoteBig.classList.add("hidden");
+    pipVid.classList.add("hidden");
+    pipRemote.classList.remove("hidden");
+  } else {
+    mainVid.classList.add("hidden");
+    remoteBig.classList.remove("hidden");
+    pipVid.classList.remove("hidden");
+    pipRemote.classList.add("hidden");
+  }
+}
+
+async function startCall(type){
+  if(!checkNet()) return;
+  clearTimeout(ringTimeout); clearInterval(talkInterval);
+  activeCallType = type; callAccepted = false; selfIsBig = true;
+
+  document.getElementById("callKindTitle").textContent = type;
+  document.getElementById("callTargetName").textContent = peer;
+  document.getElementById("callClockText").textContent = "Simu inaita...";
+  document.getElementById("acceptCallBtn").classList.remove("hidden");
+  document.getElementById("swapCamBtn").classList.add("hidden");
+
+  const isVid = type === "Video Call";
+  document.getElementById("videoArea").classList.toggle("hidden", !isVid);
+  document.getElementById("audioRingArt").classList.toggle("hidden", isVid);
+  document.getElementById("callOverlay").classList.remove("hidden");
+
+  startClassicRing();
+
+  if(isVid && navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    try{
+      camStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:"user" }, audio:true });
+      document.getElementById("mainVid").srcObject = camStream;
+      document.getElementById("pipVid").srcObject = camStream;
+    }catch(_){}
+  }
+  syncVideoLayout();
+
+  ringTimeout = setTimeout(()=>{
+    if(!callAccepted){
+      toast("Hakuna jibu baada ya sekunde 30.");
+      hangupCall();
+    }
+  }, 30000);
+}
+
+function answerActiveCall(){
+  if(callAccepted) return;
+  callAccepted = true;
+  clearTimeout(ringTimeout);
+  stopClassicRing();
+
+  document.getElementById("acceptCallBtn").classList.add("hidden");
+  if(activeCallType === "Video Call"){
+    selfIsBig = false;
+    document.getElementById("swapCamBtn").classList.remove("hidden");
+    syncVideoLayout();
+  }
+
+  let sec = 0;
+  document.getElementById("callClockText").textContent = `${activeCallType} — 00:00`;
+  clearInterval(talkInterval);
+  talkInterval = setInterval(()=>{
+    sec++;
+    const m = String(Math.floor(sec/60)).padStart(2,"0");
+    const s = String(sec%60).padStart(2,"0");
+    document.getElementById("callClockText").textContent = `${activeCallType} — ${m}:${s}`;
+  }, 1000);
+}
+
+function swapVideoSizes(){
+  selfIsBig = !selfIsBig;
+  syncVideoLayout();
+}
+
+function hangupCall(){
+  clearTimeout(ringTimeout);
+  clearInterval(talkInterval);
+  stopClassicRing();
+  callAccepted = false;
+  if(camStream){
+    camStream.getTracks().forEach(t=>t.stop());
+    camStream = null;
+  }
+  document.getElementById("callOverlay").classList.add("hidden");
+}
+
+function openSettings(){
+  const curBg = localStorage.getItem("beast_custom_bg") || "";
+  const th = localStorage.getItem("beast_theme_mode") || "default";
+  document.getElementById("modBox").innerHTML = `
+    <h3 style="color:var(--accent2);margin-bottom:10px">Setting — Theme &amp; Background</h3>
+    <label>Chagua Theme ya Screen</label>
+    <select id="themeSel">
+      <option value="default" ${th==='default'?'selected':''}>Default ya Akaunti</option>
+      <option value="full_dark" ${th==='full_dark'?'selected':''}>Full Dark Screen (Nyeusi &amp; Maandishi Meupe)</option>
+      <option value="full_white" ${th==='full_white'?'selected':''}>Full White Screen (Nyeupe &amp; Maandishi Meusi)</option>
+    </select>
+    <label>Chagua Background Unayotaka</label>
+    <input id="bgFileInp" type="file" accept="image/*" onchange="previewBgFile(event)" style="padding:5px;font-size:11px">
+    <input id="bgUrlInp" type="text" value="${curBg}" placeholder="Au weka link ya picha..." style="margin-top:6px">
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-a" style="padding:10px" type="button" onclick="saveSettings()">Hifadhi</button>
+      <button class="btn-b" type="button" onclick="clearBg()">Futa BG</button>
+      <button class="btn-b" type="button" onclick="closeModalBox()">Funga</button>
+    </div>
+  `;
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+function previewBgFile(e){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{ document.getElementById("bgUrlInp").value = r.result; };
+  r.readAsDataURL(f);
+}
+
+function saveSettings(){
+  localStorage.setItem("beast_theme_mode", document.getElementById("themeSel").value);
+  const bg = document.getElementById("bgUrlInp").value.trim();
+  if(bg) localStorage.setItem("beast_custom_bg", bg);
+  applyTheme();
+  closeModalBox();
+  toast("Setting imehifadhiwa.");
+}
+
+function clearBg(){
+  localStorage.removeItem("beast_custom_bg");
+  document.getElementById("bgUrlInp").value = "";
+  applyCustomBg();
+  toast("Background imeondolewa.");
+}
+
+function closeModalBox(){ document.getElementById("modal").classList.add("hidden"); }
+
+function changeAvatar(e){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    localStorage.setItem("beast_avatar", r.result);
+    document.getElementById("profAvatar").src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+function saveBio(){
+  const b = document.getElementById("bioInput").value.trim();
+  localStorage.setItem("beast_bio", b);
+  renderProfile(); toast("Bio imehifadhiwa.");
+}
+function renderProfile(){
+  const name = localStorage.getItem("beast_user_name") || (mode.toUpperCase() + " Account");
+  const bio = localStorage.getItem("beast_bio") || "Mwanachama wa BEAST CONNECT.";
+  const av = localStorage.getItem("beast_avatar");
+  if(av) document.getElementById("profAvatar").src = av;
+  document.getElementById("profName").textContent = name;
+  document.getElementById("profBioTxt").textContent = bio;
+  document.getElementById("bioInput").value = bio;
+
+  const views = items.reduce((a,b)=>a+(b.views||0),0);
+  const likes = items.reduce((a,b)=>a+(b.likes||0),0);
+  document.getElementById("statPosts").textContent = items.length;
+  document.getElementById("statViews").textContent = views;
+  document.getElementById("statLikes").textContent = likes;
+
+  document.getElementById("myPostsBox").innerHTML = items.map(x=>`
+    <article class="pcard">
+      <img src="${x.media}" alt="${x.title}">
+      <div class="pbody">
+        <div class="pname">${x.title}</div>
+        <div class="pmeta">&#128065; ${x.views||0} views &bull; &#10084; ${x.likes||0} likes</div>
+        <button class="btn-b" style="margin-top:6px" type="button" onclick="x.likes=(x.likes||0)+1;renderProfile()">Like</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+let taps = 0;
+function ceoTap(){
+  taps++; clearTimeout(window._ct); window._ct = setTimeout(()=>{taps=0;},1800);
+  if(taps >= 5){
+    taps = 0;
+    document.getElementById("modBox").innerHTML = `
+      <input id="ceoPassInp" type="password" autocomplete="off">
+      <button class="main-btn" style="background:#ff6a00;color:#050505" type="button" onclick="enterCeo()">Enter</button>
+    `;
+    document.getElementById("modal").classList.remove("hidden");
+  }
+}
+function enterCeo(){
+  if(document.getElementById("ceoPassInp").value === CEO_CODE){
+    isCeoView = true; closeModalBox(); applyTheme(); toast("CEO SITE");
+  } else { toast("Access denied"); }
+}
+function switchCeoSub(sub){
+  ["ceoTabAds","ceoTabMembers","ceoTabChats","ceoTabPosts"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  if(sub==="ads") document.getElementById("ceoTabAds").classList.remove("hidden");
+  if(sub==="members"){
+    document.getElementById("ceoTabMembers").classList.remove("hidden");
+    const members = [localStorage.getItem("beast_user_name") || "Member 1", "Erick Seller", "Amina Buyer"];
+    document.getElementById("memCount").textContent = members.length;
+    document.getElementById("memList").innerHTML = members.map((m,i)=>`<div style="padding:6px 0;border-bottom:1px solid var(--bd)">${i+1}. ${m}</div>`).join("");
+  }
+  if(sub==="chats"){
+    document.getElementById("ceoTabChats").classList.remove("hidden");
+    const chats = JSON.parse(localStorage.getItem("beast_pm")||"{}");
+    document.getElementById("ceoChatAudit").innerHTML = Object.keys(chats).map(k=>`<div style="margin-bottom:8px"><strong>${k}:</strong> ${chats[k].map(m=>m.text).join(" | ")}</div>`).join("") || "Hakuna chat bado.";
+  }
+  if(sub==="posts"){
+    document.getElementById("ceoTabPosts").classList.remove("hidden");
+    document.getElementById("ceoPostsList").innerHTML = items.map(x=>`<div style="padding:6px 0;border-bottom:1px solid var(--bd)">${x.title} — ${fmt(x.price)} (${x.seller})</div>`).join("");
+  }
+}
+function postCeoAd(){
+  const t=document.getElementById("ceoAdTitle").value.trim(), d=document.getElementById("ceoAdDesc").value.trim();
+  if(!t||!d){ toast("Jaza tangazo la BC.ads."); return; }
+  items.unshift({id:Date.now(),title:"[BC.ads] "+t,price:0,loc:"Sponsored",seller:"BEAST CEO",desc:d,media:"https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=700&q=80",kind:"image",views:1,likes:1});
+  toast("BC.ads imechapishwa!");
+}
+
+async function exitApp(){
+  localStorage.setItem("beast_logged_out", "1");
+  if(window.supabaseClient) await window.supabaseClient.auth.signOut();
+  location.replace("authl.html");
+}
+
+document.getElementById("q").addEventListener("input", renderBuyerMarket);
+checkNet();
+applyTheme();
+renderBuyerMarket();
+</script>
+</body>
+</html>
