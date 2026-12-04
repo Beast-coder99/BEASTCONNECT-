@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="sw">
-<head>
+<head><link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05070A">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b18">
@@ -121,7 +124,33 @@ body.ceo-active .bottom-nav{grid-template-columns:repeat(5,1fr)}
 .hidden{display:none!important}
 </style>
 </head>
-<body>
+<body><!-- Button ya Kurudi Ukurasa Uliotoka -->
+<button id="beastBackBtn" type="button" onclick="beastGoBack()" style="
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+">
+  <span>&#8592;</span>
+  <span>Rudi</span>
+</button>
+
+<script>
+  function beastGoBack(fallbackUrl = 'index.html') {
+    if (window.history.length > 1 && document.referrer !== '') {
+      window.history.back();
+    } else {
+      window.location.href = fallbackUrl;
+    }
+  }
+</script>
 
 <div id="netWall" class="net-wall hidden">
   <div class="net-box">
@@ -286,7 +315,7 @@ body.ceo-active .bottom-nav{grid-template-columns:repeat(5,1fr)}
   <div id="modBox" class="mbox"></div>
 </div>
 <div id="toast" class="toast hidden"></div>
-<script>const CEO_CODE = "2026";
+<script>const CEO_CODE = "CEO_BHD";
 let mode = localStorage.getItem("beast_account_type") || "buyer";
 let isCeoView = false;
 let peer = "Erick Seller";
