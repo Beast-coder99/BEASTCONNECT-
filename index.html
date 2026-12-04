@@ -223,7 +223,20 @@ function ceoAccess(){
     taps = 0;
     location.href = "admin.html";
   }
-}
+}(function () {
+    const savedRole =
+      localStorage.getItem("beast_role") ||
+      localStorage.getItem("beast_mode") ||
+      localStorage.getItem("beast_account") ||
+      localStorage.getItem("beast_acc") ||
+      localStorage.getItem("beast_user");
+
+    const loggedOut = localStorage.getItem("beast_logged_out");
+
+    if (loggedOut !== "true" && savedRole) {
+      window.location.replace("marketplace.html");
+    }
+  })();
 </script>
 </body>
 </html>

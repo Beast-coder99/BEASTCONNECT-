@@ -125,29 +125,39 @@ body.ceo-active .bottom-nav{grid-template-columns:repeat(5,1fr)}
 </style>
 </head>
 <body><!-- Button ya Kurudi Ukurasa Uliotoka -->
-<button id="beastBackBtn" type="button" onclick="beastGoBack()" style="
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  background: rgba(15, 23, 42, 0.85);
-  color: #F8FAFC;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-">
-  <span>&#8592;</span>
+<button
+  type="button"
+  aria-label="Rudi nyuma"
+  onclick="rudiHatuaMoja()"
+  style="
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(15, 23, 42, 0.88);
+    color: #F8FAFC;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  "
+>
+  <span style="font-size: 15px; line-height: 1;">←</span>
   <span>Rudi</span>
 </button>
 
 <script>
-  function beastGoBack(fallbackUrl = 'index.html') {
-    if (window.history.length > 1 && document.referrer !== '') {
+  function rudiHatuaMoja() {
+    if (window.history.length > 1) {
       window.history.back();
-    } else {
-      window.location.href = fallbackUrl;
+    } else if (document.referrer && !document.referrer.includes("index.html")) {
+      window.location.href = document.referrer;
     }
   }
 </script>
@@ -164,7 +174,7 @@ body.ceo-active .bottom-nav{grid-template-columns:repeat(5,1fr)}
   <div class="brand" onclick="ceoTap()">BEAST CONNECT</div>
   <div style="display:flex;gap:8px;align-items:center">
     <span id="roleBadge" class="role-tag">BUYER</span>
-    <button class="out-btn" type="button" onclick="exitApp()">Toka</button>
+    <button class="out-btn" type="button" onclick="logoutUser()">Toka</button>
   </div>
 </header>
 
@@ -323,14 +333,7 @@ let upFile = null, upKind = "image", upUrl = "";
 let ringTimeout = null, talkInterval = null, ringToneCtx = null, ringToneTimer = null;
 let camStream = null, activeCallType = "Audio Call", callAccepted = false, selfIsBig = true;
 
-let items = [
-  {id:1,title:"Toyota Crown 2018",price:28500000,loc:"Masaki, DSM",seller:"Erick Seller",desc:"Gari safi, full AC.",media:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80",kind:"image",views:142,likes:28},
-  {id:2,title:"Jumba la Kisasa 4BR",price:185000000,loc:"Mbezi Beach, DSM",seller:"Beast Estates",desc:"Master 2, hati miliki ipo.",media:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=700&q=80",kind:"image",views:215,likes:44},
-  {id:3,title:"Kiwanja Kigamboni 800sqm",price:12500000,loc:"Kigamboni, DSM",seller:"Ardhi Salama",desc:"Kimepimwa, maji na umeme vipo.",media:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80",kind:"image",views:98,likes:19},
-  {id:4,title:"Nike Air Jordan 1",price:145000,loc:"Sinza, DSM",seller:"Sneaker Vault",desc:"Original, size 40-45.",media:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",kind:"image",views:310,likes:67},
-  {id:5,title:"Suti ya Kiume Black & Gold",price:240000,loc:"Kinondoni, DSM",seller:"Royal Tailors",desc:"Kitambaa kizito cha kisasa.",media:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=80",kind:"image",views:176,likes:39},
-  {id:6,title:"Boxer BM 150 Mpya",price:2650000,loc:"Arusha",seller:"City Bikes",desc:"Nyaraka kamili, tayari kwa kazi.",media:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=700&q=80",kind:"image",views:124,likes:22}
-];
+let items = []; 
 
 const toast = m => { const el=document.getElementById("toast"); el.textContent=m; el.classList.remove("hidden"); setTimeout(()=>el.classList.add("hidden"),2500); };
 const fmt = n => "TZS " + Number(n||0).toLocaleString("en-US");
@@ -339,7 +342,15 @@ function checkNet(){
   const ok = navigator.onLine;
   document.getElementById("netWall").classList.toggle("hidden", ok);
   return ok;
-}
+}function logoutUser() {
+  localStorage.removeItem("beast_role");
+  localStorage.removeItem("beast_mode");
+  localStorage.removeItem("beast_account");
+  localStorage.removeItem("beast_acc");
+  localStorage.removeItem("beast_user");
+  localStorage.setItem("beast_logged_out", "true");
+  window.location.replace("auth.html");
+  }
 window.addEventListener("online", checkNet);
 window.addEventListener("offline", checkNet);
 
@@ -415,10 +426,26 @@ function publishSellerItem(){
         loc=document.getElementById("sLoc").value.trim(), desc=document.getElementById("sDesc").value.trim();
   if(!title||!price||!loc||!desc||!upFile){ toast("Jaza taarifa zote na uchague picha/video."); return; }
   const me = localStorage.getItem("beast_user_name") || "Seller";
-  items.unshift({id:Date.now(),title,price:Number(price),loc,seller:me,desc,media:upUrl,kind:upKind,views:1,likes:0});
-  ["sTitle","sPrice","sLoc","sDesc","sFile"].forEach(id=>document.getElementById(id).value=""); upFile=null;
-  toast("Bidhaa imepakiwa!"); goNav("prof");
-}
+  items.unshift({
+  id: Date.now(),
+  title,
+  price: Number(price),
+  loc,
+  seller: me,
+  desc,
+  likes: 0,
+  liked: false
+});
+localStorage.setItem("beast_items", JSON.stringify(items));
+["sTitle","sPrice","sLoc","sDesc","sFile"].forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) el.value = "";
+});
+if (typeof renderMarket === "function") renderMarket();
+if (typeof renderFeed === "function") renderFeed();
+if (typeof renderItems === "function") renderItems();
+toast("Bidhaa imepakiwa!");
+if (typeof goNav === "function") goNav("market");
 
 function openSearchChat(){
   if(!checkNet()) return;
@@ -710,7 +737,24 @@ function enterCeo(){
   if(document.getElementById("ceoPassInp").value === CEO_CODE){
     isCeoView = true; closeModalBox(); applyTheme(); toast("CEO SITE");
   } else { toast("Access denied"); }
-}
+}function toggleLike(itemId) {
+  const idx = items.findIndex((it) => String(it.id) === String(itemId));
+  if (idx === -1) return;
+
+  const target = items[idx];
+  const wasLiked = Boolean(target.liked);
+  const currentLikes = Number(target.likes) || 0;
+
+  target.liked = !wasLiked;
+  target.likes = wasLiked ? Math.max(0, currentLikes - 1) : currentLikes + 1;
+
+  localStorage.setItem("beast_items", JSON.stringify(items));
+
+  if (typeof renderMarket === "function") renderMarket();
+  if (typeof renderFeed === "function") renderFeed();
+  if (typeof renderItems === "function") renderItems();
+  if (typeof renderProfile === "function") renderProfile();
+  }
 function switchCeoSub(sub){
   ["ceoTabAds","ceoTabMembers","ceoTabChats","ceoTabPosts"].forEach(id=>document.getElementById(id).classList.add("hidden"));
   if(sub==="ads") document.getElementById("ceoTabAds").classList.remove("hidden");
@@ -740,13 +784,13 @@ function postCeoAd(){
 async function exitApp(){
   localStorage.setItem("beast_logged_out", "1");
   if(window.supabaseClient) await window.supabaseClient.auth.signOut();
-  location.replace("authl.html");
+  location.replace("auth.html");
 }
 
 document.getElementById("q").addEventListener("input", renderBuyerMarket);
 checkNet();
 applyTheme();
 renderBuyerMarket();
-</script>
+}</script>
 </body>
 </html>
